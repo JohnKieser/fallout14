@@ -165,7 +165,7 @@
     capacity: 9
     count: 9
   - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 2
+    rechargeCooldown: 1
     rechargeSound:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
   - type: RadioSpeaker
@@ -230,7 +230,7 @@
     startingCharge: 600
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 2
+    autoRechargeRate: 100
   - type: NoSlip
   - type: StepTriggerImmune
     whitelist:

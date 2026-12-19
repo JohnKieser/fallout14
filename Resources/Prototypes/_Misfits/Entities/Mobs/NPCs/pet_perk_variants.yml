@@ -3,8 +3,16 @@
 # and add healing, natural regen, and dragging hands for ghost-role players.
 # NOTE: Brahmin/Chicken/Cat use the vanilla SimpleMobBase chain which includes
 # Body: Animal (with OrganAnimalHeart), so stimpaks and healing powder already work.
+# What's added here: PassiveDamage (natural regen), Hands + MisfitsPetNoPickup (drag not pickup),
+# Puller (drag mechanic), and allowRevives so players can be revived by medics. followerPet
 # What's added here: PassiveDamage (natural regen), Hands (drag not pickup),
 # Puller (drag mechanic), and allowRevives so players can be revived by medics.
+- type: entity
+  id: BasePet
+  abstract: true
+  components:
+  - type: Inventory
+    templateId: follower_pet
 
 # Pet Brahmin — two-headed pack animal ghost role for the N14PetBrahmin trait
 - type: entity
@@ -443,7 +451,7 @@
 - type: entity
   name: mirelurk
   id: N14MobPetMirelurk
-  parent: N14MobMirelurk
+  parent: [BasePet, N14MobMirelurk]
 #  categories: [ HideSpawnMenu ]
   description: A massive irradiated crab, somehow your companion.
   components:
@@ -477,7 +485,7 @@
 - type: entity
   name: centaur
   id: N14MobPetCentaur
-  parent: N14MobCentaur
+  parent: [BasePet, N14MobCentaur]
 #  categories: [ HideSpawnMenu ]
   description: A horrific FEV abomination, somehow your companion.
   components:
