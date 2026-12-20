@@ -9,9 +9,9 @@
   id: N14BasePlayerSynthetic
   abstract: true
   components:
-  - type: RobotWeaponPickupBlacklist # #Misfits Add: player robot species keep hands for utility items but cannot grab loose weapons.
+  - type: ItemPickupBlocker # #Misfits Add: player robot species keep hands for utility items but cannot grab loose weapons.
     blacklist:
-      components:
+      tags:
       - Gun
   - type: SiliconInternalRadio
   - type: EncryptionKeyHolder
@@ -131,7 +131,7 @@
   - type: Speech
     speechVerb: Robotic
     speechSounds: Pai
-  - type: BorgHands # #Misfits Change: Mr. Handy gets a third usable item slot
+  - type: SimpleHands # #Misfits Change: Mr. Handy gets a third usable item slot
     handCount: 3
   # #Misfits Change: Disabled idle/aggro auto-sounds for player-controlled robots — sounds fire uncontrollably while the player is present
   # - type: IdleSound
@@ -591,7 +591,7 @@
       - EncryptionKeyWastelandGlobal
       # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
       - EncryptionKeyPBS
-  - type: BorgHands # this one only gets one functioning hand, it is decrepit
+  - type: SimpleHands # this one only gets one functioning hand, it is decrepit
     handCount: 1
 
 - type: entity

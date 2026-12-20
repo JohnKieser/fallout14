@@ -39,6 +39,9 @@
   - type: Wieldable
     wieldedSpeedModifier: 0.82
   # - type: Craftable  # #Misfits Remove: Stalker14 crafting system
+  - type: Tag
+    tags:
+    - Gun
 
 - type: entity
   name: shotgun

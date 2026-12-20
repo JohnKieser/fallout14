@@ -12,6 +12,7 @@
     tags:
     - BotanyHatchet
     - Axe
+    - Melee
   - type: Sharp
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/hatchet.rsi
@@ -51,6 +52,7 @@
     tags:
     - BotanyHatchet
     - Axe
+    - Melee
   - type: Sharp
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/tribalhatchet.rsi
@@ -112,6 +114,7 @@
   - type: Tag
     tags:
     - FireAxe
+    - Melee
   - type: Sharp
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/axe.rsi

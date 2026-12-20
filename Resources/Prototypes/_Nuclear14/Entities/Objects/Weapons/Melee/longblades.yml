@@ -4,6 +4,9 @@
   id: N14Machete
   description: A large, vicious looking blade.
   components:
+  - type: Tag
+    tags:
+    - Melee
   - type: EmbeddableProjectile
     sound: /Audio/Weapons/star_hit.ogg
   - type: EmbedPassiveDamage
@@ -345,6 +348,7 @@
   - type: Tag
     tags:
     - WasterKatanaT1
+    - Melee
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/wasterkatanat1.rsi
     state: icon
@@ -372,6 +376,7 @@
   - type: Tag
     tags:
     - WasterKatanaT2
+    - Melee
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/wasterkatanat2.rsi
     state: icon

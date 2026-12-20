@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using Content.Shared.Hands.Components;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Prototypes;
@@ -7,7 +8,7 @@ namespace Content.Shared.Inventory;
 
 public partial class InventorySystem
 {
-    [Dependency] private readonly SharedStorageSystem _storageSystem = default!;
+    [Robust.Shared.IoC.Dependency] private readonly SharedStorageSystem _storageSystem = default!;
 
     /// <summary>
     /// Yields all entities in hands or inventory slots with the specific flags.
@@ -151,5 +152,17 @@ public partial class InventorySystem
 
         containingEntity = container.Owner;
         return true;
+    }
+    /// <summary>
+    /// F14 added
+    /// This is to control slots on different inventry templates.
+    /// Ie... control which slots only show textures mapped for their species
+    ///       and which slots default to generic textures via comp fields used here
+    /// </summary>
+    /// <returns>return true if we allow generic visuals for all slots or the given slot</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool SlotAllowsGenericVisual(InventoryComponent comp, string slot)
+    {
+        return comp.AllowGenericVisuals || comp.GenericVisualSlots.Contains(slot);
     }
 }

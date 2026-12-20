@@ -121,7 +121,14 @@
   - type: Body # #Misfits Add - override N14Animal with N14PetAnimal to include heart (Medicine/Poison metabolizer for stimpaks/healing powder)
     prototype: N14PetAnimal
   - type: Hands # #Misfits Add - allows player-controlled centaur pets to drag items
-  - type: MisfitsPetNoPickup # #Misfits Add - cancels PickupAttemptEvent; drag only, no item pickup
+  - type: BaseGunHandling # F14: Centaurs are bad at recoil control
+    angleIncreaseMod: 3
+    maxAngleMod: 1.5
+    maxAngleAdd: 10
+
+  - type: ComplexInteraction
+  - type: SimpleHands
+    handCount: 5 # mutant freakazoid!!!!
   - type: PassiveDamage # #Misfits Add - slow natural regeneration for player-controlled pet centaurs
     allowedStates:
     - Alive

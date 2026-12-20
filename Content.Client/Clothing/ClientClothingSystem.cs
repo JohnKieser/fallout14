@@ -94,8 +94,14 @@ public sealed class ClientClothingSystem : ClothingSystem
         if (inventory.SpeciesId != null)
             item.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out layers);
 
+        // F14: control if we want visuals to only be explcitly mapped textures
+        //      used so species can equip things but avoid using the visuals meant for another species
+        //      if the clothingComp doesnt have anything mapped in by slot-speciesID
+        if (layers == null && (!_inventorySystem.SlotAllowsGenericVisual(inventory, args.Slot)))
+            return;
+
         // if that returned nothing, attempt to find generic data
-        if (layers == null && !item.ClothingVisuals.TryGetValue(args.Slot, out layers))
+        if (!item.ClothingVisuals.TryGetValue(args.Slot, out layers))
         {
             // No generic data either. Attempt to generate defaults from the item's RSI & item-prefixes
             if (!TryGetDefaultVisuals(uid, item, args.Slot, inventory.SpeciesId, out layers))

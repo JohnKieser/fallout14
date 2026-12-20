@@ -19,6 +19,22 @@ public sealed partial class InventoryComponent : Component
     public SlotDefinition[] Slots = Array.Empty<SlotDefinition>();
 
     public ContainerSlot[] Containers = Array.Empty<ContainerSlot>();
+    /// <summary>
+    /// By default, do we render generic clothing visual even if
+    /// there is not a mapped visual based on species ID
+    /// ie... let dog wearing clothing render clothing sprites for humans even if there isn't a dog version
+    /// </summary>
+    [DataField]
+    public bool AllowGenericVisuals = true;
+    /// <summary>
+    /// Specific inventory slots we want the visuals to show for
+    /// Overrides AllowGenericVisuals if it is false
+    ///
+    /// use case is if dogs can wear stuff but the visuals shouldnt show execpt
+    /// for a few visuals like whatever goes in the head slot(hats lol)
+    /// </summary>
+    [DataField]
+    public List<string> GenericVisualSlots = new();
 
     [DataDefinition]
     public sealed partial class SlotDisplacementData

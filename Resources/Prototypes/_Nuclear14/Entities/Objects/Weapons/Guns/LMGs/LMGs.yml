@@ -4,6 +4,9 @@
   id: N14WeaponLMGAutoRifle
   description: A high caliber, low-capacity heavy machine gun of the pre-war, chambered in the powerful .308 ammunition.
   components:
+  - type: Tag
+    tags:
+    - Gun
   - type: Clothing
     sprite: _Nuclear14/Objects/Weapons/Guns/LMGs/autorifle.rsi
   - type: Sprite

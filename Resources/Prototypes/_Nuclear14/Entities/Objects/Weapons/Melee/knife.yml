@@ -6,6 +6,7 @@
   - type: Tag
     tags:
     - Knife
+    - Melee
   - type: Sharp
   - type: Execution
     doAfterDuration: 4.0

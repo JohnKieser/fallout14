@@ -4,14 +4,22 @@
 # NOTE: Brahmin/Chicken/Cat use the vanilla SimpleMobBase chain which includes
 # Body: Animal (with OrganAnimalHeart), so stimpaks and healing powder already work.
 # What's added here: PassiveDamage (natural regen), Hands + MisfitsPetNoPickup (drag not pickup),
+# Puller (drag mechanic), and allowRevives so players can be revived by medics. followerPet
+# What's added here: PassiveDamage (natural regen), Hands (drag not pickup),
 # Puller (drag mechanic), and allowRevives so players can be revived by medics.
+- type: entity
+  id: BasePet
+  abstract: true
+  components:
+  - type: Inventory
+    templateId: follower_pet
 
 # Pet Brahmin — two-headed pack animal ghost role for the N14PetBrahmin trait
 - type: entity
   name: brahmin
   id: N14MobPetBrahmin
   parent: N14MobBrahmin
-  categories: [ HideSpawnMenu ]
+#  categories: [ HideSpawnMenu ]
   description: A two-headed mutant cow, somehow your companion.
   components:
   - type: GhostRole
@@ -26,7 +34,6 @@
   - type: Puller # #Misfits Add - explicit puller for drag mechanic (SimpleMobBase doesn't define one)
     needsHands: false
   - type: Hands # #Misfits Add - allows dragging; no hand slots so no actual item holding
-  - type: MisfitsPetNoPickup # #Misfits Add - cancels PickupAttemptEvent; drag only, no item pickup
   - type: PassiveDamage # #Misfits Add - slow natural regeneration for player-controlled pet brahmins
     allowedStates:
     - Alive
@@ -44,7 +51,7 @@
   name: rad chicken
   id: N14MobPetRadChicken
   parent: N14MobChicken
-  categories: [ HideSpawnMenu ]
+#  categories: [ HideSpawnMenu ]
   description: A glowing wasteland chicken, somehow your companion.
   components:
   - type: GhostRole
@@ -59,7 +66,6 @@
   - type: Puller # #Misfits Add - explicit puller for drag mechanic
     needsHands: false
   - type: Hands # #Misfits Add - allows dragging; no hand slots so no actual item holding
-  - type: MisfitsPetNoPickup # #Misfits Add - cancels PickupAttemptEvent; drag only, no item pickup
   - type: PassiveDamage # #Misfits Add - slow natural regeneration for player-controlled pet chickens
     allowedStates:
     - Alive
@@ -87,6 +93,12 @@
     allowMovement: true
   - type: GhostTakeoverAvailable
   - type: Emoting
+  - type: Vocal
+    sounds:
+      Unsexed: MisfitsCatEmotes
+    screamId: Meow
+    screamAction: MisfitsActionCatMeow
+    wilhelmProbability: 0
   - type: MobThresholds # #Misfits Add - allow revival by medics
     allowRevives: true
   - type: Inventory
@@ -95,21 +107,22 @@
   - type: Puller # #Misfits Add - explicit puller for drag mechanic
     needsHands: false
   - type: Hands # #Misfits Add - allows dragging and item handling
-  - type: BorgHands # #Misfits Add - gives cats actual holdable hand slots
+  - type: SimpleHands # #Misfits Add - gives cats actual holdable hand slots
     handCount: 1
   - type: ComplexInteraction # #Misfits Add - allows click-opening doors and other complex hand interactions
-  - type: RobotWeaponPickupBlacklist # #Misfits Add - cats should not be able to pick up guns/melee weapons
+  - type: ItemPickupBlocker # #Misfits Add - cats should not be able to pick up guns/melee weapons
     blacklist:
-      components:
-      - Gun
-      - MeleeWeapon
-  - type: MisfitsPetNoPickup # So they cant pick up items but can drag
+      tags:
+      - Melee
+
   - type: InventorySlots
   - type: PetCollarHolder
   - type: Tag
     tags:
     - DoorBumpOpener
     - FelinidEmotes
+  - type: NightVision
+    color: "#808080"
   - type: PassiveDamage # #Misfits Add - slow natural regeneration for player-controlled pet cats
     allowedStates:
     - Alive
@@ -438,8 +451,8 @@
 - type: entity
   name: mirelurk
   id: N14MobPetMirelurk
-  parent: N14MobMirelurk
-  categories: [ HideSpawnMenu ]
+  parent: [BasePet, N14MobMirelurk]
+#  categories: [ HideSpawnMenu ]
   description: A massive irradiated crab, somehow your companion.
   components:
   - type: NpcFactionMember
@@ -454,6 +467,9 @@
   - type: GhostTakeoverAvailable
   - type: MobThresholds
     allowRevives: true
+    thresholds:
+      0: Alive
+      500: Dead # 180+ health from NPC
   - type: PassiveDamage
     allowedStates:
     - Alive
@@ -469,8 +485,8 @@
 - type: entity
   name: centaur
   id: N14MobPetCentaur
-  parent: N14MobCentaur
-  categories: [ HideSpawnMenu ]
+  parent: [BasePet, N14MobCentaur]
+#  categories: [ HideSpawnMenu ]
   description: A horrific FEV abomination, somehow your companion.
   components:
   - type: NpcFactionMember
@@ -485,6 +501,9 @@
   - type: GhostTakeoverAvailable
   - type: MobThresholds
     allowRevives: true
+    thresholds:
+      0: Alive
+      200: Dead
   - type: PassiveDamage
     allowedStates:
     - Alive
@@ -496,6 +515,19 @@
         Burn: -0.5
         Toxin: -0.5
         Airloss: -3
+  # Ranged neurotoxin spit - DesertRose: projectiletype=/obj/item/projectile/neurotox, damage=30
+  - type: Gun
+    minAngle: 1
+    maxAngle: 2
+    angleIncrease: 0
+    angleDecay: 8
+    fireRate: 0.5
+    soundGunshot:
+      path: /Audio/_Misfits/Mobs/Centaur/spit.ogg #Misfits Change
+    useKey: false
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
 
 - type: entity
   name: treyebot
@@ -537,8 +569,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      75: Critical
-      150: Dead
+      100: Critical
+      200: Dead
   - type: DamageStateVisuals
     states:
       Alive:
@@ -679,52 +711,41 @@
         volume: -5
         maxDistance: 5
 
-# Wim - unique Legion dog companion.
+# Wim - unique former Legion dog companion.
 - type: entity
   name: Wim
   id: MisfitsMobPetWim
   parent: N14MobPetDogLegion
-  description: A husky-wolf mix reaching most people to their hips. Wears a torn NCR tarp as a collar, with some etching inside.
+  description: A large husky-wolf mix, standing nearly hip-high to most people. Around his neck rests a worn brown leather collar with the insignia of a double-headed bear.
   components:
   - type: RandomMetadataExcluded # Keep Wim's name instead of a random Legion dog name.
   - type: Sprite
+    drawdepth: Mobs
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: wolf
       sprite: _Misfits/Mobs/Pets/wim.rsi
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: wolf
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
   - type: WimDogTranslator
-  - type: Emoting
-  - type: MobThresholds # #Misfits Add - allow revival by medics
-    allowRevives: true
-  - type: Inventory
-    speciesId: cat
-    templateId: cat_pet
-  - type: Puller # #Misfits Add - explicit puller for drag mechanic
-    needsHands: false
-  - type: Hands # #Misfits Add - allows dragging and item handling
-  - type: BorgHands # #Misfits Add - gives cats actual holdable hand slots
-    handCount: 2
-  - type: ComplexInteraction # #Misfits Add - allows click-opening doors and other complex hand interactions
-  - type: RobotWeaponPickupBlacklist # #Misfits Add - cats should not be able to pick up guns/melee weapons
-    blacklist:
-      components:
-      - Gun
-      - MeleeWeapon
-  - type: InventorySlots
-  - type: Strippable
-  - type: PetCollarHolder
-  - type: UserInterface
-    interfaces:
-      enum.StrippingUiKey.Key:
-        type: StrippableBoundUserInterface
-  - type: Tag
-    tags:
-    - DoorBumpOpener
-    - VulpEmotes
   - type: NpcFactionMember
     factions:
-      - Wastelander
-
+    - Wastelander
+  - type: IntrinsicRadioReceiver
+  - type: ActiveRadio
+    channels:
+    - WastelandGlobal
+    - NCR
+    - NCRRangers
+    globalReceive: false
+  - type: SimpleHands
+    handCount: 2
 # Bibbles - unique cat companion.
 - type: entity
   name: Bibbles
@@ -755,14 +776,14 @@
   - type: Puller # #Misfits Add - explicit puller for drag mechanic
     needsHands: false
   - type: Hands # #Misfits Add - allows dragging and item handling
-  - type: BorgHands # #Misfits Add - gives cats actual holdable hand slots
+  - type: SimpleHands # #Misfits Add - gives cats actual holdable hand slots
     handCount: 2
   - type: ComplexInteraction # #Misfits Add - allows click-opening doors and other complex hand interactions
-  - type: RobotWeaponPickupBlacklist # #Misfits Add - cats should not be able to pick up guns/melee weapons
-    blacklist:
-      components:
-      - Gun
-      - MeleeWeapon
+#  - type: ItemPickupBlocker # bibbles is strongest animal type
+#    blacklist:
+#      tags:
+#      - Gun
+#      - Melee
   - type: InventorySlots
   - type: Strippable
   - type: PetCollarHolder
@@ -844,20 +865,7 @@
       0: Alive
       80: Critical
       160: Dead
-  - type: LanguageKnowledge
-    speaks:
-    - N14Dog
-    - N14Robot
-    understands:
-    - N14Dog
-    - N14Insect
-    - English
-    - Chinese
-    - Latin
-    - Tribal
-    - N14Robot
-    - N14BrotherBeep
-    - Sign
+
 
 - type: entity
   parent: N14MobPetDogLegion
@@ -872,11 +880,6 @@
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: macula
       sprite: _Nuclear14/Mobs/Animals/macula.rsi
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      110: Critical
-      200: Dead
   - type: DamageStateVisuals
     states:
       Alive:

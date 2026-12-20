@@ -10,13 +10,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Misfits.Pets;
 
-public sealed class WimDogTranslatorSystem : EntitySystem
+public sealed partial class WimDogTranslatorSystem : EntitySystem
 {
-    private static readonly ProtoId<LanguagePrototype> N14Dog = "Dog";
+    private static readonly ProtoId<LanguagePrototype> N14Dog = "N14Dog";
 
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

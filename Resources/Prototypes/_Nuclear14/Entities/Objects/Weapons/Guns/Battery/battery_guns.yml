@@ -5,6 +5,9 @@
   parent: BaseItem
   abstract: true
   components:
+  - type: Tag
+    tags:
+    - Gun
   - type: Sprite
   - type: Item
     size: Large
@@ -326,6 +329,7 @@
   - type: Tag
     tags:
     - Sidearm
+    - Gun
   - type: FollowDistance
     backStrength: 6
   - type: StaticPrice

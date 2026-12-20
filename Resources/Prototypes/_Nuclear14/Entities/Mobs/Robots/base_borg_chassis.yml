@@ -94,7 +94,7 @@
   - type: Hands
     showInHands: true # #Misfits Change: allow held items to render visually in-world
     # disableExplosionRecursion: true # not in our version of the game yet 16/07/2024
-  - type: BorgHands
+  - type: SimpleHands
   - type: ComplexInteraction
   - type: IntrinsicRadioReceiver
   # - type: IntrinsicRadioTransmitter

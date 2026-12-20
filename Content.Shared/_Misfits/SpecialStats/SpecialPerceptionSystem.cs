@@ -9,30 +9,28 @@ namespace Content.Shared._Misfits.SpecialStats;
 /// <summary>
 /// Applies Perception to gun precision and firing cadence.
 /// </summary>
-public sealed class SpecialPerceptionSystem : EntitySystem
+public sealed partial class SpecialPerceptionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSpecialSystem _special = default!;
+    [Dependency] private SharedSpecialSystem _special = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GunRefreshModifiersEvent>(OnGunRefreshModifiers);
+        SubscribeLocalEvent<SpecialComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers);
     }
 
-    private void OnGunRefreshModifiers(ref GunRefreshModifiersEvent args)
+    private void OnGunRefreshModifiers(Entity<SpecialComponent> ent, ref GunRefreshModifiersEvent args)
     {
-        var holder = Transform(args.Gun.Owner).ParentUid;
-
-        if (!TryComp<SpecialComponent>(holder, out var special))
-            return;
-
+        var special = ent.Comp;
         var tuning = _special.GetTuning();
+
         var modifier = _special.GetCurvedEffectModifier(
-            holder,
+            ent,
             SpecialStat.Perception,
             -tuning.PerceptionSpreadMultiplierPerPoint,
             special);
+
         var keepFraction = Math.Clamp(1.0 + modifier, 0.5, 2.0);
 
         args.MinAngle = new Angle((double) args.MinAngle * keepFraction);
@@ -40,12 +38,12 @@ public sealed class SpecialPerceptionSystem : EntitySystem
         args.AngleIncrease = new Angle((double) args.AngleIncrease * keepFraction);
         args.CameraRecoilScalar *= (float) keepFraction;
 
-        ApplyHeavyGunHandling(holder, ref args, special);
+        ApplyHeavyGunHandling(ent, ref args, special);
 
         if (args.FireRate <= 0f)
             return;
 
-        args.FireRate *= 1f / GetFireDelayMultiplier(holder, special);
+        args.FireRate *= 1f / GetFireDelayMultiplier(ent, special);
     }
 
     private void ApplyHeavyGunHandling(EntityUid holder, ref GunRefreshModifiersEvent args, SpecialComponent special)

@@ -4,6 +4,9 @@
   id: BaseWeaponMinigun
   abstract: true
   components:
+  - type: Tag
+    tags:
+    - Gun
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Guns/Heavy/minigun.rsi
     layers:

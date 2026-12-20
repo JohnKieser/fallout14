@@ -932,6 +932,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         // #Cythisiax Fixed - also send this out to everyone listening, not just the gun. Fan the Hammer, Perception, the drug PER boost
         // and the targeting HUD all listen this way and never got told, so none of their gun boosts ever kicked in
         RaiseLocalEvent(gun, ref ev, true);
+        RaiseLocalEvent(Transform(gun.Owner).ParentUid , ref ev);
 
         comp.SoundGunshotModified = ev.SoundGunshot;
         comp.CameraRecoilScalarModified = ev.CameraRecoilScalar;

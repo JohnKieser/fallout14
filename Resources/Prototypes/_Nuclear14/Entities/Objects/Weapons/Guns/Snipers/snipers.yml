@@ -1,6 +1,16 @@
 - type: entity
-  name: hunting rifle
   parent: BaseWeaponSniper
+  id: N14WeaponSniperBase
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Gun
+
+
+- type: entity
+  name: hunting rifle
+  parent: N14WeaponSniperBase
   id: N14WeaponSniperHunting
   description: A rugged bolt action rifle. Uses .308 ammo.
   components:

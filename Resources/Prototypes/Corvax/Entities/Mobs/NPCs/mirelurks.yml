@@ -77,10 +77,21 @@
     - Sign
   - type: Body # #Misfits Add - override N14Animal with N14PetAnimal to include heart (Medicine/Poison metabolizer)
     prototype: N14PetAnimal
+  - type: SimpleHands
   - type: Hands # #Misfits Add - allows player-controlled mirelurk pets to drag items
   - type: Puller
     needsHands: false
-  - type: MisfitsPetNoPickup # #Misfits Add - cancels PickupAttemptEvent; drag only, no item pickup
+  - type: ComplexInteraction
+#  - type: ItemPickupBlocker
+#    blacklist:
+#      tags:
+#      - Gun
+#      - MeleeWeapon
+  - type: BaseGunHandling # F14: Amazing dexteriy
+    minAngleAdd: 20
+    minAngleMod: 5
+    maxAngleAdd: 20
+    maxAngleMod: 10
   - type: PassiveDamage # #Misfits Add - slow natural regeneration for player-controlled pet mirelurks
     allowedStates:
     - Alive

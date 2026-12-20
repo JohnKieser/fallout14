@@ -10,3 +10,6 @@
     sprite: _Nuclear14/Objects/Weapons/Guns/Revolvers/mysterious44.rsi
   - type: StaticPrice
     price: 120
+  - type: Tag
+    tags:
+    - Gun

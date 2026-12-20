@@ -7,6 +7,7 @@
   - type: Tag
     tags:
       - N14HMG50
+      - Gun
   - type: N14BackpackFedWeapon
   - type: Clothing
     sprite: _Nuclear14/Objects/Weapons/Guns/LMGs/canadianhmg.rsi

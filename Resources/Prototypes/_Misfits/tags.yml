@@ -64,6 +64,11 @@
 - type: Tag
   id: C27Wearable
 
+- type: Tag
+  id: BrahdoWearable
+
+- type: Tag
+  id: DogWearable
 # #Misfits Add - Tags for construction materials (cement/concrete/brick building system).
 # Referenced by TagComponent on N14MaterialCement, N14MaterialConcrete, and N14MaterialBrick.
 - type: Tag
@@ -101,6 +106,9 @@
 - type: Tag
   id: Candy
 
+# Misfits Add: BECAUSE I CAN AND WILL COMMENT MY CHANGES
+- type: Tag
+  id: DogPouch
 #Misfits Add: For the new weapon ammos
 - type: Tag
   id: N14CryoCell
@@ -113,4 +121,9 @@
 
 - type: Tag
   id: N14SuperCooledCryoCell
+# weapon types: will do like smg, heavy, ect for future stuff like bonuses/perks related to those things
+- type: Tag
+  id: Melee
 
+- type: Tag
+  id: Gun

@@ -3,6 +3,9 @@
   abstract: true
   parent: BaseItem
   components:
+  - type: Tag
+    tags:
+    - Gun
   - type: Sprite
     sprite: Objects/Weapons/Guns/Pistols/water_pistol.rsi
   - type: Item

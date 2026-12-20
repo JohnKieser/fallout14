@@ -4,6 +4,9 @@
   id: N14SledgeHammer
   description: A robust sledgehammer that requires considerable strength to be wielded.
   components:
+  - type: Tag
+    tags:
+    - Melee
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/sledgehammer.rsi
     state: icon
@@ -79,7 +82,7 @@
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/Nuka_Breaker.rsi
     state: icon
-  
+
 
 - type: entity
   name: tribal heavy club
@@ -146,6 +149,9 @@
   id: N14NailBoard
   description: A crude makeshift board outfitted with nails to pierce living things.
   components:
+  - type: Tag
+    tags:
+    - Melee
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/nail_board
     state: icon

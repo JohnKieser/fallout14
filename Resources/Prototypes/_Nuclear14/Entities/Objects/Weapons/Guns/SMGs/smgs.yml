@@ -18,6 +18,9 @@
     backStrength: 6
   - type: StaticPrice
     price: 100
+  - type: Tag
+    tags:
+    - Gun
   # - type: Craftable  # #Misfits Remove: Stalker14 crafting system
 
 - type: entity

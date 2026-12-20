@@ -4,6 +4,9 @@
   id: N14WeaponLauncherMissile
   description: "An advanced pre-war shoulder-mounted missile launcher, it's kinda obvious what kind of ammo it uses."
   components:
+  - type: Tag
+    tags:
+    - Gun
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Guns/Heavy/missilelauncher.rsi
     layers:
