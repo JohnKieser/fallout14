@@ -43,6 +43,6 @@ public sealed class MisfitsPetSpawnerOwnerSystem : EntitySystem
         // to the proper grid/map (mirrors the AttachToGridOrMap call in GhostRoleSystem).
         _transform.SetCoordinates(args.Spawned, ownerXform.Coordinates);
         _transform.AttachToGridOrMap(args.Spawned);
-        _petCollars.EquipDefaultCollar(args.Spawned);
+        // _petCollars.EquipDefaultCollar(args.Spawned);
     }
 }

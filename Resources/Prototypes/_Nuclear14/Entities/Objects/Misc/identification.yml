@@ -363,6 +363,14 @@
   #   job: EnclaveOfficer
 
 - type: entity
+  parent: [N14IDPassportBlank, F14BasePetId]
+  id: N14IDEnclaveOfficerDog
+  name: officer holotags
+  description: Lead your fellow patriots to victory, and make sure everyone else remembers why you are America's best K9.
+  suffix: Officer
+
+
+- type: entity
   parent: N14IDPassportBlank
   id: N14IDEnclaveNoncombat
   name: scientist holotags

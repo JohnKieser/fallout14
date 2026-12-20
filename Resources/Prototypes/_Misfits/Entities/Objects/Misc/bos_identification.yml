@@ -175,6 +175,12 @@
   - type: PresetIdCard
     job: BoSInitiate  #Misfits Change /Tweak/: Updated to new consolidated BoS Initiate job
 
+# as per milititary doctrine, doggies are all knights
+- type: entity
+  parent: [N14IDBrotherhoodOfSteelHolotagKnight, F14BasePetId]
+  id: N14IDBrotherhoodOfSteelHolotagDog
+  description: These holotags mark you as an esteemed and loyal member who was trained from pup to Knight. Though you cannot read, know that you are a good dog.
+
 - type: entity
   parent: N14IDBrotherhoodOfSteelHolotagBase
   id: N14IDBrotherhoodOfSteelHolotagSquire

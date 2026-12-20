@@ -117,6 +117,8 @@ public sealed partial class NpcFactionPrototype : IPrototype, IInheritingPrototy
 public record struct FactionData
 {
     [ViewVariables]
+    public bool AllowSelfHate;
+    [ViewVariables]
     public HashSet<ProtoId<NpcFactionPrototype>> BaseFactions;
 
     [ViewVariables]

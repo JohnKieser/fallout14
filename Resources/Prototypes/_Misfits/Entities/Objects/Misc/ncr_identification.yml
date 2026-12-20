@@ -41,6 +41,16 @@
     job: NCRFirstSergeant
 
 - type: entity
+  parent: [N14IDNCRDogtagNCO, F14BasePetId]
+  id: N14IDNCRDogtagFirstSergeantDog
+  name: sergeant first class's dogtags
+  description: You're a specialized military asset and First Class in more ways than one. Most other dogs cannot be a K9 unit like yourself.
+  suffix: Sergeant First Class
+  components:
+  - type: PresetIdCard
+    job: NCRFirstSergeant
+
+- type: entity
   parent: N14IDNCRDogtagNCO
   id: N14IDNCRDogtagMPInvestigator
   name: MP investigator's dogtags

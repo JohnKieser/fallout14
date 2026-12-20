@@ -76,6 +76,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
             faction => faction.ID,
             faction => new FactionData
             {
+                AllowSelfHate = faction.AllowSelfHate,
                 BaseFactions = faction.BaseFactions.ToHashSet(),
                 Friendly = faction.Friendly.ToHashSet(),
                 Hostile = faction.Hostile.ToHashSet()
@@ -124,6 +125,8 @@ public sealed partial class NpcFactionSystem : EntitySystem
         intersect.IntersectWith(ent.Comp.HostileFactions);
         ent.Comp.FriendlyFactions.ExceptWith(intersect);
         ent.Comp.HostileFactions.ExceptWith(intersect);
+        if (!ent.Comp.AllowSelfHate)
+            ent.Comp.HostileFactions.ExceptWith(ent.Comp.Factions);
     }
 
     /// <summary>
@@ -300,6 +303,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
             faction => faction.ID,
             faction => new FactionData
             {
+                AllowSelfHate = faction.AllowSelfHate,
                 BaseFactions = faction.BaseFactions.ToHashSet(),
                 Friendly = faction.Friendly.ToHashSet(),
                 Hostile = faction.Hostile.ToHashSet()
@@ -335,6 +339,10 @@ public sealed partial class NpcFactionSystem : EntitySystem
         intersect.IntersectWith(ent.Comp.HostileFactions);
         ent.Comp.FriendlyFactions.ExceptWith(intersect);
         ent.Comp.HostileFactions.ExceptWith(intersect);
+        if (!ent.Comp.AllowSelfHate)
+            ent.Comp.HostileFactions.ExceptWith(ent.Comp.Factions);
+
+
     }
 
 }

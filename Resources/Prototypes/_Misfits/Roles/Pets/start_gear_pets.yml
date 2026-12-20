@@ -1,0 +1,11 @@
+- type: entity
+  id: F14BasePetId
+  abstract: true
+  components:
+  - type: PetCollar
+
+- type: startingGear
+  id: BasePetGear
+  equipment:
+    id: N14BellCollar
+

@@ -18,6 +18,15 @@
 
 - type: entity
   parent: N14BasePipboy
+  id: N14EnclaveOfficerDogPipboy
+  suffix: Enclave, Officer
+  components:
+  - type: Pda
+    id: N14IDEnclaveOfficerDog
+
+
+- type: entity
+  parent: N14BasePipboy
   id: N14EnclaveNoncombatPipboy
   suffix: Enclave, Noncombat
   components:

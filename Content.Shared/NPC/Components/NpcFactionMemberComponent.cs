@@ -13,7 +13,18 @@ public sealed partial class NpcFactionMemberComponent : Component
     /// </summary>
     [DataField]
     public HashSet<ProtoId<NpcFactionPrototype>> Factions = new();
-
+    /// <summary>
+    /// If false, removes elements from HostileFactions that match with Factions for the entity
+    /// Useful if you want to stack 2 factions onto an entity
+    /// Not the same as FactionPrototypes which does it for the entire faction since it is stuck to the prototype
+    /// </summary>
+    [DataField]
+    public bool AllowSelfHate = false;
+    /// <summary>
+    /// If true, friendly factions can give orders to this NPC.
+    /// </summary>
+    [DataField]
+    public bool FriendlyOrderable = false;
     /// <summary>
     /// Cached friendly factions.
     /// </summary>
@@ -44,9 +55,5 @@ public sealed partial class NpcFactionMemberComponent : Component
     public HashSet<EntityUid> ExceptionalIgnored = new();
     // Nyano - End modified code block.
 
-    /// <summary>
-    /// If true, friendly factions can give orders to this NPC.
-    /// </summary>
-    [DataField]
-    public bool FriendlyOrderable = false;
+
 }

@@ -1,5 +1,5 @@
 - type: npcFaction
-  id: NeutralAllHostilestile
+  id: NeutralAllHostile
   abstract: true
   hostile:
   - F14SimpleNeutral
@@ -60,12 +60,12 @@
 
 - type: npcFaction
   id: BasicFactionTurret
-  parent: [NeutralAllHostilestile,BasicFaction,FactionHostile,FactionAreaHostile, PlayerRolesHostile]
+  parent: [NeutralAllHostile,BasicFaction,FactionHostile,FactionAreaHostile, PlayerRolesHostile]
   abstract: true
 
 - type: npcFaction
   id: HostileAll
-  parent: [NeutralAllHostilestile,FactionHostile,FactionAreaHostile, NPCHostile, PlayerRolesHostile]
+  parent: [NeutralAllHostile,FactionHostile,FactionAreaHostile, NPCHostile, PlayerRolesHostile]
   abstract: true
 
 - type: npcFaction
@@ -92,6 +92,11 @@
   id: Wastelander
   baseFactions:
   - Wastelander
+
+- type: npcFaction
+  id: WastelandAnimal
+  baseFactions:
+  - WastelandAnimal
 
 # caravan
 - type: npcFaction
@@ -258,9 +263,6 @@
 - type: npcFaction
   id: HostileRobot
   parent: HostileAll
-
-- type: npcFaction
-  id: WastelandAnimal
 
 - type: npcFaction
   id: SuperMutant
