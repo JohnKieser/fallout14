@@ -4,7 +4,6 @@
   name: Legion mongrel
   description: A strong and hardy dog that faithfully serves the legionnaires.
   components:
-  - type: RadiationReceiver
   - type: RandomMetadata
     nameSegments: [names_N14pet_dog]
   - type: NpcFactionMember
@@ -22,7 +21,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      110: Critical
+      95: Critical
       200: Dead
   - type: DamageStateVisuals
     states:

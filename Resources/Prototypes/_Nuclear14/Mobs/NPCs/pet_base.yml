@@ -1,0 +1,116 @@
+
+
+
+#===========================================
+# Base pet comps
+- type: entity
+  abstract: true
+  id: F14MobPetBase
+  components:
+  # Gear on spawn
+  - type: Loadout
+    prototypes: [GenericPetGear]
+
+  # Player interaction
+  - type: Hands
+    showInHands: true
+  - type: SimpleHands
+    handCount: 1
+  - type: Puller
+    needsHands: false
+  - type: ComplexInteraction
+  - type: Emoting
+
+  # Prevent weapon pickups without blocking
+  # ordinary item handling.
+  - type: ItemPickupBlocker
+    blacklist:
+      tags:
+      - Gun
+      - Melee
+
+  # Equipment
+  - type: Inventory
+    templateId: follower_pet
+    allowGenericVisuals: false
+  - type: InventorySlots
+  - type: Strippable
+  - type: PetCollarHolder
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+
+  # Ghost role
+  - type: GhostTakeoverAvailable
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - VulpEmotes
+    - FootstepSound
+
+  # See in the dark
+  - type: NightVision
+
+  # Let them listen to wasteland global, but not able to actually speak on it
+  - type: IntrinsicRadioReceiver
+  - type: ActiveRadio
+    channels:
+    - WastelandGlobal
+    globalReceive: false
+
+#===========================================
+#===========================================
+
+# Organic based pets
+- type: entity
+  abstract: true
+  id: F14MobOrganicPetBase
+  parent: [F14StandardMobOrganic, F14MobPetBase]
+  components:
+  # Identity
+  - type: NameIdentifier
+    group: GenericNumber
+  - type: Grammar
+    attributes:
+      proper: true
+
+  # Body and medical
+  - type: Body
+    prototype: N14PetAnimal
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      groups:
+        Brute: -0.5
+        Burn: -0.5
+        Toxin: -0.5
+        Airloss: -3
+
+  - type: Hunger
+    currentHunger: 180
+    thresholds:
+      Overfed: 200
+      Okay: 150
+      Peckish: 100
+      Starving: 50
+      Dead: 0
+    baseDecayRate: 0.0
+  - type: Thirst
+    startingThirst: 180
+    thresholds:
+      OverHydrated: 200
+      Okay: 150
+      Thirsty: 100
+      Parched: 50
+      Dead: 0
+    baseDecayRate: 0.0
+
+#===========================================
+#=========================================== i like dividers
+
+# Non-Organic based pets
+

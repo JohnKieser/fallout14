@@ -4,28 +4,14 @@
 - type: entity
   abstract: true
   id: MisfitsMobDogBase
-  parent: N14MobBaseHostileNoAccent
+  parent: F14MobOrganicPetBase
   name: dog
   description: A loyal wasteland canine.
-  categories: [ HideSpawnMenu ]
   components:
   # Identity
-  - type: NameIdentifier
-    group: GenericNumber
   - type: RandomMetadata
     nameSegments: [names_N14pet_dog]
-  - type: Grammar
-    attributes:
-      proper: true
-
-  # Faction
-  - type: NpcFactionMember
-    factions:
-    - SimpleNeutral
-
   # Body and medical
-  - type: Body
-    prototype: N14PetAnimal
   - type: RadiationReceiver
   - type: MobState
     allowedStates:
@@ -38,17 +24,6 @@
       80: Critical
       160: Dead
     allowRevives: true
-  - type: PassiveDamage
-    allowedStates:
-    - Alive
-    - Critical
-    damageCap: 0
-    damage:
-      groups:
-        Brute: -0.5
-        Burn: -0.5
-        Toxin: -0.5
-        Airloss: -3
 
   # Movement
   - type: MovementSpeedModifier
@@ -82,16 +57,6 @@
       Dead:
         Base: dead
 
-  # Player interaction
-  - type: Hands
-    showInHands: true
-  - type: SimpleHands
-    handCount: 1
-  - type: Puller
-    needsHands: false
-  - type: ComplexInteraction
-  - type: Emoting
-
   # Prevent weapon pickups without blocking
   # ordinary item handling.
   - type: ItemPickupBlocker
@@ -104,13 +69,6 @@
     speciesId: dog
     templateId: misfits_dog
     allowGenericVisuals: false
-  - type: InventorySlots
-  - type: Strippable
-  - type: PetCollarHolder
-  - type: UserInterface
-    interfaces:
-      enum.StrippingUiKey.Key:
-        type: StrippableBoundUserInterface
 
   # Speech
   - type: Speech
@@ -188,12 +146,6 @@
     rules: ghost-role-component-default-rules
     makeSentient: false
     allowMovement: true
-  - type: GhostTakeoverAvailable
-  - type: Tag
-    tags:
-    - DoorBumpOpener
-    - VulpEmotes
-    - FootstepSound
 
   - type: Hunger
     currentHunger: 180
@@ -233,13 +185,6 @@
     minTime: 300
     maxTime: 600
 
-  # Let them listen to wasteland global, but not able to actually speak on it
-  - type: IntrinsicRadioReceiver
-  - type: ActiveRadio
-    channels:
-    - WastelandGlobal
-    globalReceive: false
-
   - type: Bloodstream
     bloodMaxVolume: 300
     bloodReagent: WastelandBlood
@@ -258,3 +203,86 @@
     icon: Interface/Emotes/bark.png
     event: !type:ScreamActionEvent
     checkCanInteract: false
+
+# default dog
+- type: entity
+  name: Basic Mutt
+  id: N14MobPetDog
+  parent: MisfitsMobDogBase
+  description: A rather normal dog, seems to have a collar with a name on it.
+
+
+# legacy prototype
+
+  #- type: entity
+  #  name: Basic Mutt
+  #  id: N14MobPetDog
+  #  parent: N14MobPetBasic
+  #  description: A rather normal dog, seems to have a collar with a name on it.
+  #  components:
+  #  - type: RadiationReceiver
+  #  - type: RandomMetadata
+  #    nameSegments: [names_N14pet_dog]
+  #  - type: InteractionPopup
+  #    interactSuccessString: petting-success-dog
+  #   interactFailureString: petting-failure-generic
+  #    interactSuccessSpawn: EffectHearts
+  #    interactSuccessSound:
+  #     collection: N14DogBark #Misfits Change
+  # - type: LanguageKnowledge
+  #   speaks:
+  #   - N14Dog
+  #   understands:
+  #   - N14Dog
+  #   - N14Insect
+  #   - English
+  #   - Spanish
+  #   - Chinese
+  #   - Latin
+  #   - Tribal
+  #   - N14Robot
+  #   - N14BrotherBeep
+  #   - Sign
+  # - type: GhostRole
+  #   name: ghost-role-information-n14pet-dog-name
+  #   description: ghost-role-information-n14pet-generic-description
+  #   rules: ghost-role-component-default-rules
+  #   makeSentient: false
+  #   allowMovement: true
+  # - type: GhostTakeoverAvailable
+  # - type: Speech # Corvax-Change
+  #   speechSounds: Dog
+  #- type: DogVision # Corvax-Change | #Misfits Change: Disabled — greyscale shader should not apply to players inhabiting pet mobs
+# - type: Tag
+#   tags:
+#   - DoorBumpOpener
+#   - VulpEmotes
+# - type: InventorySlots
+# - type: PetCollarHolder
+# - type: Inventory
+#   speciesId: cat
+#   templateId: cat_pet
+# - type: Emoting
+# - type: Hands # #Misfits Add - allows dragging and item handling
+# - type: SimpleHands # #Misfits Add - gives cats actual holdable hand slots
+#   handCount: 1
+# - type: ComplexInteraction # #Misfits Add - allows click-opening doors and other complex hand interactions
+# - type: ItemPickupBlocker # #Misfits Add - cats should not be able to pick up guns/melee weapons
+#   blacklist:
+#     components:
+#     - Gun
+#     - MeleeWeapon
+# - type: ActionGrant # #Cythisiax Added - give pet dogs the deathclaw-style melee charge ability (inherited by all N14MobPetDog variants)
+#   actions:
+#   - MisfitsActionMeleeCharge
+# - type: MeleeChargeAudio # #Cythisiax Added - dog charge bark on activation, heavy stomp on impact
+#   activationSound:
+#     collection: N14DogAttack
+#     params:
+#       volume: -2
+#       maxDistance: 15
+#   impactSound:
+#     path: /Audio/Effects/Footsteps/largethud.ogg
+#     params:
+#       volume: 3
+#       maxDistance: 15

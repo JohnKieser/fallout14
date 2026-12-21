@@ -7,12 +7,7 @@
 # Puller (drag mechanic), and allowRevives so players can be revived by medics. followerPet
 # What's added here: PassiveDamage (natural regen), Hands (drag not pickup),
 # Puller (drag mechanic), and allowRevives so players can be revived by medics.
-- type: entity
-  id: BasePet
-  abstract: true
-  components:
-  - type: Inventory
-    templateId: follower_pet
+
 
 # Pet Brahmin — two-headed pack animal ghost role for the N14PetBrahmin trait
 - type: entity
@@ -451,20 +446,16 @@
 - type: entity
   name: mirelurk
   id: N14MobPetMirelurk
-  parent: [BasePet, N14MobMirelurk]
+  parent: [F14MobPetBase, N14MobMirelurk]
 #  categories: [ HideSpawnMenu ]
   description: A massive irradiated crab, somehow your companion.
   components:
-  - type: NpcFactionMember
-    factions:
-    - SimpleNeutral
   - type: GhostRole
     name: ghost-role-information-n14pet-mirelurk-name
     description: ghost-role-information-n14pet-generic-description
     rules: ghost-role-component-default-rules
     makeSentient: false
     allowMovement: true
-  - type: GhostTakeoverAvailable
   - type: MobThresholds
     allowRevives: true
     thresholds:
@@ -485,20 +476,16 @@
 - type: entity
   name: centaur
   id: N14MobPetCentaur
-  parent: [BasePet, N14MobCentaur]
+  parent: [F14MobPetBase, N14MobCentaur]
 #  categories: [ HideSpawnMenu ]
   description: A horrific FEV abomination, somehow your companion.
   components:
-  - type: NpcFactionMember
-    factions:
-    - SimpleNeutral
   - type: GhostRole
     name: ghost-role-information-n14pet-centaur-name
     description: ghost-role-information-n14pet-generic-description
     rules: ghost-role-component-default-rules
     makeSentient: false
     allowMovement: true
-  - type: GhostTakeoverAvailable
   - type: MobThresholds
     allowRevives: true
     thresholds:
@@ -532,8 +519,7 @@
 - type: entity
   name: treyebot
   id: MisfitsMobPetEyebotTribe
-  parent: N14MobFriendlyRobot    # can't be N14MobPetEyebot--we don't want the gun stuff
-#  categories: [ HideSpawnMenu ]
+  parent: [F14MobPetBase, N14MobFriendlyRobot]
   description: A military Eyebot that has been adopted and decorated by the local tribe. Its laser burned out, but someone has strapped a knife to it.
   components:
   - type: HTN
@@ -563,7 +549,6 @@
     - state: shadow_eyebot
   - type: NpcFactionMember
     factions:
-    - SimpleNeutral
     - Tribal
   - type: Appearance
   - type: MobThresholds
@@ -779,11 +764,7 @@
   - type: SimpleHands # #Misfits Add - gives cats actual holdable hand slots
     handCount: 2
   - type: ComplexInteraction # #Misfits Add - allows click-opening doors and other complex hand interactions
-#  - type: ItemPickupBlocker # bibbles is strongest animal type
-#    blacklist:
-#      tags:
-#      - Gun
-#      - Melee
+  - type: ItemPickupBlocker # bibbles is strongest animal type
   - type: InventorySlots
   - type: Strippable
   - type: PetCollarHolder
@@ -826,8 +807,7 @@
       state: icon
     - state: shadow_eyebot
 
-# #Misfits Add - Enclave Cyberdog companion, purchasable by Enclave scientist roles.
-# Cybernetic mutt (no RadiationReceiver, like the Washington BoS cyberdog) with an Enclave
+
 # olive chassis and green optics. Inherits the organic dog package from N14MobPetDog.
 - type: entity
   name: Enclave Cyberdog
@@ -835,6 +815,8 @@
   parent: N14MobPetDog
   description: A butchered but overall not-too-rusted cybernetic dog, its chassis re-finished in Enclave olive. A loyal killing machine, and at least it's immune to radiation.
   components:
+  - type: Loadout
+    prototypes: [EnclavePetGear]
   - type: RandomMetadata
     nameSegments: [names_N14pet_dog]
   - type: NpcFactionMember
@@ -863,9 +845,21 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      80: Critical
-      160: Dead
-
+      110: Critical
+      250: Dead
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      groups:
+        Brute: -0.5
+        Burn: -0.5
+        Toxin: -0.5
+        Airloss: -3
+      types:
+        Radiation: -2 # the dog has meat parts so a high level of rads will do stuff. Didnt have rad comp before, but now inherits from yaml with it sooo did this
 
 - type: entity
   parent: N14MobPetDogLegion
@@ -888,3 +882,11 @@
         Base: dead
       Dead:
         Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      180: Critical
+      300: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5.8
